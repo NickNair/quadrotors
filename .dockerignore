@@ -1,0 +1,6 @@
+safe-control-gym/.git
+**/__pycache__
+*.pyc
+.pytest_cache
+**/*.egg-info
+build/

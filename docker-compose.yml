@@ -1,0 +1,23 @@
+services:
+  quadrotor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: quadrotor:latest
+    container_name: quadrotor
+    environment:
+      - DISPLAY=${DISPLAY}
+      - NVIDIA_DRIVER_CAPABILITIES=all
+    volumes:
+      - ./safe-control-gym:/workspace/safe-control-gym
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+    working_dir: /workspace/safe-control-gym
+    stdin_open: true
+    tty: true
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
